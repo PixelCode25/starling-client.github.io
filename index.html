@@ -33,10 +33,12 @@ layout: default
   <h2 class="maskh"><span>pick your phone.</span></h2>
 
   <div class="rows">
-    <a class="row rv" data-d="0" href="{{ site.data.download.arm64-v8a.url }}"><span class="abi">arm64-v8a</span><span class="cls">64-bit, most phones since 2016</span><span class="sz">{{ site.data.download.arm64-v8a.size }}</span><span class="arw">&darr;</span></a>
-    <a class="row rv" data-d="1" href="{{ site.data.download.armeabi-v7a.url }}"><span class="abi">armeabi-v7a</span><span class="cls">32-bit phones</span><span class="sz">{{ site.data.download.armeabi-v7a.size }}</span><span class="arw">&darr;</span></a>
-    <a class="row rv" data-d="2" href="{{ site.data.download.x86_64.url }}"><span class="abi">x86_64</span><span class="cls">64-bit emulators</span><span class="sz">{{ site.data.download.x86_64.size }}</span><span class="arw">&darr;</span></a>
-    <a class="row rv" data-d="3" href="{{ site.data.download.x86.url }}"><span class="abi">x86</span><span class="cls">32-bit emulators</span><span class="sz">{{ site.data.download.x86.size }}</span><span class="arw">&darr;</span></a>
+    <a class="row rv" data-abi="arm64-v8a" data-d="0" href="{{ site.data.download.arm64-v8a.url }}"><span class="abi">arm64-v8a</span><span class="cls">64-bit, most phones since 2016</span><span class="sz">{{ site.data.download.arm64-v8a.size }}</span><span class="arw">&darr;</span></a>
+    <a class="row rv" data-abi="armeabi-v7a" data-d="1" href="{{ site.data.download.armeabi-v7a.url }}"><span class="abi">armeabi-v7a</span><span class="cls">32-bit phones</span><span class="sz">{{ site.data.download.armeabi-v7a.size }}</span><span class="arw">&darr;</span></a>
+    <a class="row rv" data-abi="x86_64" data-d="2" href="{{ site.data.download.x86_64.url }}"><span class="abi">x86_64</span><span class="cls">64-bit emulators</span><span class="sz">{{ site.data.download.x86_64.size }}</span><span class="arw">&darr;</span></a>
+    <a class="row rv" data-abi="x86" data-d="3" href="{{ site.data.download.x86.url }}"><span class="abi">x86</span><span class="cls">32-bit emulators</span><span class="sz">{{ site.data.download.x86.size }}</span><span class="arw">&darr;</span></a>
+    <p class="dlhint" hidden></p>
+    <p class="relnote"><a href="https://github.com/starling-client/starling/releases/tag/v0.9.3">what is new in 0.9.3</a></p>
   </div>
 
   <div class="strip"><div class="rv" data-d="0"><div class="v" data-count="208544" data-sep="," data-suffix="">208,544</div><div class="l">downloads, across the last 8 releases</div></div><div class="rv" data-d="1"><div class="v" data-count="4" data-sep="" data-suffix="">4</div><div class="l">ABIs, arm64 to x86</div></div><div class="rv" data-d="2"><div class="v" data-count="79" data-sep="" data-suffix=" s">79 s</div><div class="l">first start on a POCO F6 Pro</div></div><div class="rv" data-d="3"><div class="v" data-count="281" data-sep="" data-suffix="">281</div><div class="l">differential harnesses, passing on Linux</div></div></div>

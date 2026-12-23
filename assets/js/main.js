@@ -33,6 +33,30 @@
   var skyCtx = skyCv.getContext('2d', { alpha: false });
   var skyImg = null, skyData = null, xWash = null, skyTick = -1;
   var stars = [], t0 = performance.now(), lastNow = t0, raf = 0;
+  var burst = [];
+  var ridges = [], ridgeCv = [];
+  var skyBody = { day: true, p: 0.5 };
+  var palFrom = pal, palMix = 1;
+  var mixPal = { top: [0, 0, 0], hor: [0, 0, 0], band: [0, 0, 0], star: 0, far: [0, 0, 0], mid: [0, 0, 0], near: [0, 0, 0] };
+  function readSky() {
+    var d = new Date();
+    var h = d.getHours() + d.getMinutes() / 60;
+    skyBody.day = h >= 6 && h < 18;
+    skyBody.p = skyBody.day ? (h - 6) / 12 : ((h < 6 ? h + 24 : h) - 18) / 12;
+  }
+  function blend(a, b, k) {
+    for (var i = 0; i < 3; i++) {
+      mixPal.top[i] = a.top[i] + (b.top[i] - a.top[i]) * k;
+      mixPal.hor[i] = a.hor[i] + (b.hor[i] - a.hor[i]) * k;
+      mixPal.band[i] = a.band[i] + (b.band[i] - a.band[i]) * k;
+      mixPal.far[i] = a.far[i] + (b.far[i] - a.far[i]) * k;
+      mixPal.mid[i] = a.mid[i] + (b.mid[i] - a.mid[i]) * k;
+      mixPal.near[i] = a.near[i] + (b.near[i] - a.near[i]) * k;
+    }
+    mixPal.star = a.star + (b.star - a.star) * k;
+    return mixPal;
+  }
+  readSky();
   var running = false, frozen = false, frames = 0, onScreen = true;
 
   
@@ -63,8 +87,10 @@
   }
 
   function build() {
-    var w = Math.max(2, Math.round(window.innerWidth / CELL));
-    var h = Math.max(2, Math.round(window.innerHeight / CELL));
+    var ow = W, oh = H;
+    var w = Math.max(2, Math.round(cv.clientWidth / CELL));
+    var h = Math.max(2, Math.round(cv.clientHeight / CELL));
+    if (w === W && h === H) return false;
     W = w; H = h;
     cv.width = W; cv.height = H;
     skyCv.width = W; skyCv.height = H;
@@ -72,9 +98,15 @@
     skyData = skyImg.data;
     xWash = new Float32Array(W);
     skyTick = -1;
-    stars = [];
     var n = Math.round(W * H / 900);
-    for (var i = 0; i < n; i++) {
+    if (ow && oh) {
+      for (var i = 0; i < stars.length; i++) {
+        stars[i].x = Math.min(W - 1, Math.round(stars[i].x * W / ow));
+        stars[i].y = Math.min(Math.floor(H * 0.72) - 1, Math.round(stars[i].y * H / oh));
+      }
+    }
+    while (stars.length > n) stars.pop();
+    for (var j = stars.length; j < n; j++) {
       stars.push({
         x: (Math.random() * W) | 0,
         y: (Math.random() * H * 0.72) | 0,
@@ -84,6 +116,7 @@
       });
     }
     if (!flights.length) planFlights();
+    return true;
   }
 
   
@@ -126,6 +159,24 @@
     skyCtx.putImageData(skyImg, 0, 0);
   }
 
+  function buildRidges() {
+    var specs = [
+      { base: 0.30, amp: 0.10, key: 'far' },
+      { base: 0.20, amp: 0.085, key: 'mid' },
+      { base: 0.11, amp: 0.060, key: 'near' }
+    ];
+    ridges = [];
+    for (var i = 0; i < specs.length; i++) {
+      var sp = specs[i], hs = new Float32Array(W);
+      var p1 = 1.7 + i * 2.3, p2 = 4.1 + i * 1.9, p3 = 0.6 + i * 3.1;
+      for (var x = 0; x < W; x++) {
+        hs[x] = sp.base + sp.amp * (0.62 * Math.sin(x * 0.045 + p1) + 0.28 * Math.sin(x * 0.121 + p2) + 0.10 * Math.sin(x * 0.293 + p3));
+      }
+      ridges.push({ hs: hs, key: sp.key });
+    }
+    drawRidges();
+  }
+
   function frame(now) {
     var dt = Math.min(0.25, Math.max(0, (now - lastNow) / 1000));
     lastNow = now;
@@ -136,12 +187,31 @@
     }
 
     var t = (now - t0) / 1000;
+    if (palMix < 1) {
+      palMix = Math.min(1, palMix + dt / 2);
+      pal = blend(palFrom, PAL[pick(clock)], palMix);
+      skyTick = -1;
+    }
     var tick = Math.floor(t * SKY_FPS);
     if (tick !== skyTick) { paintSky(t); skyTick = tick; }
 
     
     ctx.globalCompositeOperation = 'source-over';
     ctx.drawImage(skyCv, 0, 0);
+
+    var bx = Math.round(W * (0.10 + 0.80 * skyBody.p));
+    var by = Math.round(H * (0.46 - Math.sin(Math.PI * skyBody.p) * 0.40));
+    if (bx >= 0 && bx < W && by >= 0 && by < H) {
+      var cr = skyBody.day ? 255 : 226, cg = skyBody.day ? 240 : 228, cb = skyBody.day ? 205 : 244;
+      for (var sdy = -4; sdy <= 4; sdy++) {
+        for (var sdx = -4; sdx <= 4; sdx++) {
+          var sd = sdx * sdx + sdy * sdy;
+          if (sd > 18) continue;
+          ctx.fillStyle = 'rgba(' + cr + ',' + cg + ',' + cb + ',' + (sd <= 6 ? 0.95 : sd <= 12 ? 0.42 : 0.16) + ')';
+          ctx.fillRect(bx + sdx, by + sdy, 1, 1);
+        }
+      }
+    }
 
     
     var k = ptr.k;
@@ -163,7 +233,9 @@
       ctx.fillRect(st.x, st.y, 1, 1);
     }
 
-    
+    ctx.globalCompositeOperation = 'source-over';
+    ctx.globalCompositeOperation = 'lighter';
+
     for (var f = 0; f < flights.length; f++) {
       var fl = flights[f];
       if (t < fl.t0 || t > fl.t0 + fl.dur) continue;
@@ -181,7 +253,51 @@
         }
       }
     }
+    for (var b = burst.length - 1; b >= 0; b--) {
+      var bs = burst[b];
+      bs.t += dt;
+      if (bs.t > bs.dur) { burst.splice(b, 1); continue; }
+      var bx = Math.round(bs.x + bs.vx * bs.t);
+      var by = Math.round(bs.y + bs.vy * bs.t + 30 * bs.t * bs.t);
+      var bspr = BIRD[Math.floor(bs.t / 0.16) % 2];
+      ctx.fillStyle = 'rgb(6,6,9)';
+      ctx.fillRect(bx - 1, by - 1, 10, 6);
+      ctx.fillStyle = 'rgb(214,210,232)';
+      for (var bry = 0; bry < bspr.length; bry++) {
+        for (var brx = 0; brx < bspr[bry].length; brx++) {
+          if (bspr[bry].charAt(brx) === 'X') ctx.fillRect(bx + brx, by + bry, 1, 1);
+        }
+      }
+    }
     ctx.globalCompositeOperation = 'source-over';
+  }
+
+
+  var RIDGE_LAYERS = [[0, 1], [2]], RIDGE_SLACK = 12;
+  function drawRidges() {
+    if (!cv.parentNode) return;
+    var tall = H + RIDGE_SLACK, unit = cv.clientHeight / H;
+    for (var g = 0; g < RIDGE_LAYERS.length; g++) {
+      if (!ridgeCv[g]) {
+        ridgeCv[g] = document.createElement('canvas');
+        ridgeCv[g].className = 'bgridge rg' + (g + 1);
+        ridgeCv[g].setAttribute('aria-hidden', 'true');
+        cv.parentNode.insertBefore(ridgeCv[g], g ? ridgeCv[g - 1].nextSibling : cv.nextSibling);
+      }
+      var el = ridgeCv[g];
+      if (el.width !== W || el.height !== tall) { el.width = W; el.height = tall; }
+      el.style.height = (tall * unit) + 'px';
+      var c = el.getContext('2d');
+      c.clearRect(0, 0, W, tall);
+      for (var k = 0; k < RIDGE_LAYERS[g].length; k++) {
+        var rg = ridges[RIDGE_LAYERS[g][k]], rc = pal[rg.key];
+        c.fillStyle = 'rgb(' + Math.round(rc[0]) + ',' + Math.round(rc[1]) + ',' + Math.round(rc[2]) + ')';
+        for (var x = 0; x < W; x++) {
+          var y = Math.round(H * (1 - rg.hs[x]));
+          c.fillRect(x, y, 1, tall - y);
+        }
+      }
+    }
   }
 
   function loop(now) {
@@ -202,7 +318,21 @@
     raf = 0;
   }
 
+  var wordmark = document.querySelector('.hmark');
+  if (wordmark) {
+    wordmark.addEventListener('click', function (e) {
+      var r = cv.getBoundingClientRect();
+      var sx = (e.clientX - r.left) / CELL, sy = (e.clientY - r.top) / CELL;
+      for (var i = 0; i < 9; i++) {
+        var a = -Math.PI * (0.12 + Math.random() * 0.76);
+        var sp = 34 + Math.random() * 96;
+        burst.push({ x: sx, y: sy, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp, t: 0, dur: 1.1 + Math.random() * 0.7 });
+      }
+    });
+  }
+
   build();
+  buildRidges();
   frame(performance.now());
   if (!reduce.matches) {
     document.addEventListener('visibilitychange', function () {
@@ -224,7 +354,7 @@
     if (resizeRaf) return;
     resizeRaf = requestAnimationFrame(function () {
       resizeRaf = 0;
-      var was = running; stop(); build(); frame(performance.now()); if (was) start();
+      var was = running; stop(); if (build()) buildRidges(); frame(performance.now()); if (was) start();
     });
   }, { passive: true });
 
@@ -250,10 +380,23 @@
   window.__bgpaused = function () { return frozen || reduce.matches; };
   window.__bgcount = function () { return frames; };
   window.__bgset = function (hour) {
-    clock = hour; pal = PAL[pick(hour)];
+    palFrom = pal; palMix = 0;
+    clock = hour;
     skyTick = -1;                 
     frame(performance.now());
   };
+
+  if (typeof window.__bgclock !== 'number') {
+    setInterval(function () {
+      var h = new Date().getHours();
+      if (pick(h) !== pick(clock)) {
+        palFrom = pal; palMix = 0;
+        clock = h;
+        readSky();
+        skyTick = -1;
+      }
+    }, 60000);
+  }
 })();
 
 (function () {
@@ -309,6 +452,59 @@
   });
 
   
+  var rows = document.querySelectorAll('.rows .row');
+  if (rows.length) {
+    var mark = function (abi, model) {
+      var row = null;
+      Array.prototype.forEach.call(rows, function (r) {
+        if (r.getAttribute('data-abi') === abi) row = r;
+      });
+      if (!row) return;
+      row.classList.add('pick');
+      row.parentNode.insertBefore(row, row.parentNode.firstChild);
+      var line = document.createElement('p');
+      line.className = 'you';
+      line.textContent = model ? 'your phone · ' + model + ' · ' + abi : 'your phone · ' + abi;
+      row.parentNode.insertBefore(line, row);
+    };
+    var ua = navigator.userAgent || '';
+    var isPhone = /Android/i.test(ua) ||
+      (navigator.userAgentData && navigator.userAgentData.platform === 'Android');
+    var fromUa = function () {
+      if (/armv7|armeabi/i.test(ua)) return 'armeabi-v7a';
+      if (/x86_64/i.test(ua)) return 'x86_64';
+      if (/i686|x86/i.test(ua)) return 'x86';
+      return /Android/i.test(ua) ? 'arm64-v8a' : null;
+    };
+    var guess = ua.match(/Android [\d.]+;\s*([^;)]+)[;)]/);
+    var model = guess ? guess[1].split(' Build')[0].replace(/_/g, ' ').trim() : '';
+    if (model === 'K' || model === 'wv') model = '';
+    if (isPhone && navigator.userAgentData && navigator.userAgentData.getHighEntropyValues) {
+      navigator.userAgentData.getHighEntropyValues(['architecture', 'bitness', 'model']).then(function (v) {
+        var abi = v.architecture === 'x86'
+          ? (v.bitness === '64' ? 'x86_64' : 'x86')
+          : (v.bitness === '32' ? 'armeabi-v7a' : 'arm64-v8a');
+        mark(abi, v.model || model);
+      }).catch(function () {
+        var abi = fromUa();
+        if (abi) mark(abi, model);
+      });
+    } else if (isPhone) {
+      var abi = fromUa();
+      if (abi) mark(abi, model);
+    }
+    var hint = document.querySelector('.dlhint');
+    Array.prototype.forEach.call(rows, function (r) {
+      r.addEventListener('click', function () {
+        if (!hint) return;
+        var size = r.querySelector('.sz');
+        hint.hidden = false;
+        hint.textContent = 'downloading ' + r.getAttribute('data-abi') +
+          (size ? ' · ' + size.textContent : '') + '. allow install from unknown sources when android asks';
+      });
+    });
+  }
+
   var claimMq = window.matchMedia('(max-width:820px)');
   var claim = document.querySelector('.claim');
   if (claim && claimMq.matches && !reduceMq.matches) {

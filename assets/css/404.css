@@ -10,3 +10,12 @@ p{margin-top:16px;font-size:15.5px;line-height:1.62;color:rgba(243,239,228,.68);
 a.btn{display:inline-flex;align-items:center;margin-top:28px;padding:18px 27px;border-radius:999px;
 background:#F3EFE4;color:#07080A;font-size:13.5px;font-weight:500;text-decoration:none}
 a.btn:focus-visible{outline:2px solid #C9B8FF;outline-offset:3px}
+
+.bird{position:fixed;left:24%;top:74%;animation:fly 2.8s cubic-bezier(.35,.05,.6,1) .15s forwards;opacity:0}
+@keyframes fly{
+0%{opacity:0;transform:translate(0,0)}
+12%{opacity:1;transform:translate(6vw,-4vh)}
+70%{opacity:1;transform:translate(56vw,-38vh)}
+100%{opacity:0;transform:translate(84vw,-64vh)}
+}
+@media (prefers-reduced-motion:reduce){.bird{animation:none;opacity:0}}
