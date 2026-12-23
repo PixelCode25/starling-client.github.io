@@ -1,18 +1,6 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<script>document.documentElement.classList.add("js")</script>
-<title>{{ site.title }}</title>
-<meta name="description" content="{{ site.description }}">
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="{{ site.title }}">
-<meta property="og:title" content="{{ site.title }}">
-<meta property="og:description" content="{{ site.description }}">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="{{ site.title }}">
-<meta name="twitter:description" content="{{ site.summary }}">
-<meta name="theme-color" content="#07080A">
-<link rel="stylesheet" href="assets/css/style.css">
+<html lang="en"><head>
+{% include head.html %}
 </head><body>
   {{ content }}
 <script src="assets/js/main.js" defer></script>
