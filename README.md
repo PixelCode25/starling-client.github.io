@@ -6,11 +6,11 @@ dependencies, no framework.
 ## files
 
 - `index.html`: the page
-- `site.css`: every rule, including the two font faces
-- `site.js`: the sky, the bird, the scroll motion, the reveals, the counters
-- `fonts/`: Inter Variable and Martian Mono, latin subsets, SIL OFL, with their
+- `assets/css/style.css`: every rule, including the two font faces
+- `assets/js/main.js`: the sky, the bird, the scroll motion, the reveals, the counters
+- `assets/fonts/`: Inter Variable and Martian Mono, latin subsets, SIL OFL, with their
   licences beside them
-- `og.png`: the 1200x630 social card, drawn by `og.html`
+- `assets/images/og.png`: the 1200x630 social card, drawn by `og.html`
 - `404.html`: not found; self-contained, it carries its own styles
 
 ## notes

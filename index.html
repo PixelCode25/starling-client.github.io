@@ -1,19 +1,6 @@
-<!doctype html>
-<html lang="en"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<script>document.documentElement.classList.add("js")</script>
-<title>Starling</title>
-<meta name="description" content="Minecraft: Java Edition 26.3, running natively on the phone. Rust and Vulkan, no Java runtime, no translation layer.">
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="Starling">
-<meta property="og:title" content="Starling">
-<meta property="og:description" content="Minecraft: Java Edition 26.3, running natively on the phone. Rust and Vulkan, no Java runtime, no translation layer.">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Starling">
-<meta name="twitter:description" content="Minecraft: Java Edition 26.3, running natively on the phone.">
-<meta name="theme-color" content="#07080A">
-<link rel="stylesheet" href="site.css">
-</head><body>
+---
+layout: default
+---
 <canvas id="bg" aria-hidden="true"></canvas>
 <div class="grain"></div>
 <div class="wrap">
@@ -44,7 +31,14 @@
   <div class="chnum">01</div>
   <span class="mono">download &middot; four abis, one release</span>
   <h2 class="maskh"><span>pick your phone.</span></h2>
-  <div class="rows"><a class="row rv" data-d="0" href="https://github.com/starling-client/starling/releases/download/v0.9.3/starling-0.9.3-arm64-v8a.apk"><span class="abi">arm64-v8a</span><span class="cls">64-bit, most phones since 2016</span><span class="sz">95 mb</span><span class="arw">&darr;</span></a><a class="row rv" data-d="1" href="https://github.com/starling-client/starling/releases/download/v0.9.3/starling-0.9.3-armeabi-v7a.apk"><span class="abi">armeabi-v7a</span><span class="cls">32-bit phones</span><span class="sz">56 mb</span><span class="arw">&darr;</span></a><a class="row rv" data-d="2" href="https://github.com/starling-client/starling/releases/download/v0.9.3/starling-0.9.3-x86_64.apk"><span class="abi">x86_64</span><span class="cls">64-bit emulators</span><span class="sz">67 mb</span><span class="arw">&darr;</span></a><a class="row rv" data-d="3" href="https://github.com/starling-client/starling/releases/download/v0.9.3/starling-0.9.3-x86.apk"><span class="abi">x86</span><span class="cls">32-bit emulators</span><span class="sz">72 mb</span><span class="arw">&darr;</span></a></div>
+
+  <div class="rows">
+    <a class="row rv" data-d="0" href="{{ site.data.download.arm64-v8a.url }}"><span class="abi">arm64-v8a</span><span class="cls">64-bit, most phones since 2016</span><span class="sz">{{ site.data.download.arm64-v8a.size }}</span><span class="arw">&darr;</span></a>
+    <a class="row rv" data-d="1" href="{{ site.data.download.armeabi-v7a.url }}"><span class="abi">armeabi-v7a</span><span class="cls">32-bit phones</span><span class="sz">{{ site.data.download.armeabi-v7a.size }}</span><span class="arw">&darr;</span></a>
+    <a class="row rv" data-d="2" href="{{ site.data.download.x86_64.url }}"><span class="abi">x86_64</span><span class="cls">64-bit emulators</span><span class="sz">{{ site.data.download.x86_64.size }}</span><span class="arw">&darr;</span></a>
+    <a class="row rv" data-d="3" href="{{ site.data.download.x86.url }}"><span class="abi">x86</span><span class="cls">32-bit emulators</span><span class="sz">{{ site.data.download.x86.size }}</span><span class="arw">&darr;</span></a>
+  </div>
+
   <div class="strip"><div class="rv" data-d="0"><div class="v" data-count="208544" data-sep="," data-suffix="">208,544</div><div class="l">downloads, across the last 8 releases</div></div><div class="rv" data-d="1"><div class="v" data-count="4" data-sep="" data-suffix="">4</div><div class="l">ABIs, arm64 to x86</div></div><div class="rv" data-d="2"><div class="v" data-count="79" data-sep="" data-suffix=" s">79 s</div><div class="l">first start on a POCO F6 Pro</div></div><div class="rv" data-d="3"><div class="v" data-count="281" data-sep="" data-suffix="">281</div><div class="l">differential harnesses, passing on Linux</div></div></div>
 </section>
 <section class="ch rv" id="code">
@@ -75,5 +69,3 @@
   <div class="acts rv"><a class="btn pri" href="https://discord.gg/7xcp8Y5nkv">join the discord</a></div>
   <p class="lic">Free, open source and unofficial. PolyForm Shield licence with the Starling Additional Terms. Minecraft is a trademark of Mojang Synergies AB; Minecraft code and assets belong to Mojang and Microsoft.</p>
 </section></main></div></div>
-<script src="site.js" defer></script>
-</body></html>
