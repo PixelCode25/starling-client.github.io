@@ -33,6 +33,7 @@ transition:translate .34s cubic-bezier(.22,.9,.3,1.22),box-shadow .34s,backgroun
 .btn.gho:hover{border-color:rgba(243,239,228,.5);translate:0 -3px}
 
 .hero{position:relative;padding:146px var(--gut) 88px;overflow:hidden}
+.glow{position:absolute;top:0;left:0;width:100%;height:100vh;height:100lvh;overflow:hidden;pointer-events:none;z-index:1;-webkit-mask-image:linear-gradient(to bottom,#000 60%,transparent 100%);mask-image:linear-gradient(to bottom,#000 60%,transparent 100%)}
 .f1{position:absolute;width:940px;height:780px;right:-240px;top:-340px;border-radius:50%;filter:blur(90px);
 background:radial-gradient(circle,rgba(108,75,255,.40) 0%,rgba(108,75,255,0) 68%);pointer-events:none;z-index:1}
 .f2{position:absolute;width:780px;height:640px;left:-260px;bottom:-280px;border-radius:50%;filter:blur(90px);
@@ -848,4 +849,17 @@ transition:clip-path .95s cubic-bezier(.2,.7,.25,1)}
     .js .ch h2.maskh > span{transform:none;transition:none}
     .js .ch::before{transform:none;transition:none}
   }
+}
+@media (max-width:820px){.glow{display:none}}
+@media (min-width:821px){.hero>.f1,.hero>.f2{display:none}}
+@media (min-width:1441px){
+  :root{--wide:min(calc(100vw - 1440px), 1120px);--gut:min(calc(88px + var(--wide) * 0.025), 140px)}
+  body:has(.doc) .wrap{max-width:min(calc(1440px + var(--wide) * 0.40), 1800px)}
+  .strip .l,.langcap,.lic,.legend .p{text-shadow:0 0 6px #07080A,0 0 14px #07080A}
+}
+@media (min-width:1441px) and (min-height:881px){
+  body:has(.doc) .hero{padding-top:min(calc(146px + var(--wide) * 0.035), 236px)}
+  body:has(.doc) .hero .hmark{font-size:min(calc(300px + var(--wide) * 0.062), 430px)}
+  body:has(.doc) .ch h2{font-size:min(calc(92px + var(--wide) * 0.016), 122px)}
+  body:has(.doc) .strip .v{font-size:min(calc(40px + var(--wide) * 0.008), 58px)}
 }

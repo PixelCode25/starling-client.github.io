@@ -454,7 +454,7 @@
   
   var rows = document.querySelectorAll('.rows .row');
   if (rows.length) {
-    var mark = function (abi, model) {
+    var markAbi = function (abi, model) {
       var row = null;
       Array.prototype.forEach.call(rows, function (r) {
         if (r.getAttribute('data-abi') === abi) row = r;
@@ -484,14 +484,14 @@
         var abi = v.architecture === 'x86'
           ? (v.bitness === '64' ? 'x86_64' : 'x86')
           : (v.bitness === '32' ? 'armeabi-v7a' : 'arm64-v8a');
-        mark(abi, v.model || model);
+        markAbi(abi, v.model || model);
       }).catch(function () {
         var abi = fromUa();
-        if (abi) mark(abi, model);
+        if (abi) markAbi(abi, model);
       });
     } else if (isPhone) {
       var abi = fromUa();
-      if (abi) mark(abi, model);
+      if (abi) markAbi(abi, model);
     }
     var hint = document.querySelector('.dlhint');
     Array.prototype.forEach.call(rows, function (r) {
