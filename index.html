@@ -16,14 +16,14 @@ layout: default
     <div class="hrule"></div>
     <div class="hrow">
       <p class="lede">Minecraft: Java Edition 26.3, running natively on the phone. Rust and Vulkan, with no Java runtime and no translation layer in the way.</p>
-      <div class="hmeta mono">android 8.0 and up &middot; about 2 gb free<br>208,544 downloads &middot; 4 abis<br>v0.9.3 &middot; 17 dec 2026</div>
+      <div class="hmeta mono">android 8.0 and up &middot; about 2 gb free<br>{{ site.data.download.total_downloads_label }} downloads &middot; {{ site.data.download.abis }} abis<br>v{{ site.data.download.version }} &middot; {{ site.data.download.date }}</div>
     </div>
-    <div class="hacts"><a class="btn pri" href="#download"><span class="btxt">download<span class="bsub"> 0.9.3 &middot; 95 mb</span></span></a><a class="btn gho" href="#discord">discord</a></div>
+    <div class="hacts"><a class="btn pri" href="#download"><span class="btxt">download<span class="bsub"> {{ site.data.download.version }} &middot; {{ site.data.download.arm64-v8a.size }}</span></span></a><a class="btn gho" href="#discord">discord</a></div>
 
   </div>
 </header><div class="doc">
 <aside class="rail">
-  <div class="rTop"><span class="rMark">starling</span><span class="rVer">v0.9.3</span></div>
+  <div class="rTop"><span class="rMark">starling</span><span class="rVer">v{{ site.data.download.version }}</span></div>
   <div class="rProg"><i></i></div>
   <nav class="rNav" aria-label="chapters"><a href="#download"><span class="n">01</span><span class="t">download</span></a><a href="#code"><span class="n">02</span><span class="t">code</span></a><a href="#docs"><span class="n">03</span><span class="t">docs</span></a><a href="#discord"><span class="n">04</span><span class="t">discord</span></a></nav>
   <div class="rFoot">polyform shield<br>unofficial build</div>
@@ -39,19 +39,19 @@ layout: default
     <a class="row rv" data-abi="x86_64" data-d="2" href="{{ site.data.download.x86_64.url }}"><span class="abi">x86_64</span><span class="cls">64-bit emulators</span><span class="sz">{{ site.data.download.x86_64.size }}</span><span class="arw">&darr;</span></a>
     <a class="row rv" data-abi="x86" data-d="3" href="{{ site.data.download.x86.url }}"><span class="abi">x86</span><span class="cls">32-bit emulators</span><span class="sz">{{ site.data.download.x86.size }}</span><span class="arw">&darr;</span></a>
     <p class="dlhint" hidden></p>
-    <p class="relnote"><a href="https://github.com/starling-client/starling/releases/tag/v0.9.3">what is new in 0.9.3</a></p>
+    <p class="relnote"><a href="https://github.com/starling-client/starling/releases/tag/v{{ site.data.download.version }}">what is new in {{ site.data.download.version }}</a></p>
   </div>
 
-  <div class="strip"><div class="rv" data-d="0"><div class="v" data-count="208544" data-sep="," data-suffix="">208,544</div><div class="l">downloads, across the last 8 releases</div></div><div class="rv" data-d="1"><div class="v" data-count="4" data-sep="" data-suffix="">4</div><div class="l">ABIs, arm64 to x86</div></div><div class="rv" data-d="2"><div class="v" data-count="79" data-sep="" data-suffix=" s">79 s</div><div class="l">first start on a POCO F6 Pro</div></div><div class="rv" data-d="3"><div class="v" data-count="281" data-sep="" data-suffix="">281</div><div class="l">differential harnesses, passing on Linux</div></div></div>
+  <div class="strip"><div class="rv" data-d="0"><div class="v" data-count="{{ site.data.download.total_downloads }}" data-sep="," data-suffix="">{{ site.data.download.total_downloads_label }}</div><div class="l">downloads, across the last {{ site.data.download.releases }} releases</div></div><div class="rv" data-d="1"><div class="v" data-count="{{ site.data.download.abis }}" data-sep="" data-suffix="">{{ site.data.download.abis }}</div><div class="l">ABIs, arm64 to x86</div></div><div class="rv" data-d="2"><div class="v" data-count="79" data-sep="" data-suffix=" s">79 s</div><div class="l">first start on a POCO F6 Pro</div></div><div class="rv" data-d="3"><div class="v" data-count="281" data-sep="" data-suffix="">281</div><div class="l">differential harnesses, passing on Linux</div></div></div>
 </section>
 <section class="ch rv" id="code">
   <div class="chnum">02</div>
   <span class="mono">the client repository</span>
   <h2 class="maskh"><span>what it is written in.</span></h2>
   <p class="lede">GitHub counts the code in the client repository by language. This is that count, not a claim about it.</p>
-  <div class="langbar rv"><span style="flex:97530070 1 0;background:linear-gradient(90deg,#FBF6EC,#D9CCFF)"></span><span style="flex:13065270 1 0;background:#8FA2FF"></span><span style="flex:4049750 1 0;background:#5A46E0"></span><span style="flex:311358 1 0;background:#3A2F7A"></span><span style="flex:419391 1 0;background:#2C2C36"></span></div>
-  <div class="legend rv" data-d="1"><div><i style="background:linear-gradient(90deg,#FBF6EC,#D9CCFF)"></i><span class="n">Rust</span><span class="p">84.5%</span></div><div><i style="background:#8FA2FF"></i><span class="n">Python</span><span class="p">11.3%</span></div><div><i style="background:#5A46E0"></i><span class="n">Java</span><span class="p">3.5%</span></div><div><i style="background:#3A2F7A"></i><span class="n">WGSL</span><span class="p">0.3%</span></div><div><i style="background:#2C2C36"></i><span class="n">11 other languages</span><span class="p">0.4%</span></div></div>
-  <p class="langcap">Percentages of the 115,314,839 bytes GitHub attributes to a language in <code>starling-client/starling</code>, read from its languages endpoint on 23 December 2026.</p>
+  {% assign barcol = "linear-gradient(90deg,#FBF6EC,#D9CCFF)|#8FA2FF|#5A46E0|#3A2F7A|#2C2C36" | split: "|" %}<div class="langbar rv">{% for lang in site.data.languages.entries %}<span style="flex:{{ lang.bytes }} 1 0;background:{{ barcol[forloop.index0] }}"></span>{% endfor %}</div>
+  <div class="legend rv" data-d="1">{% for lang in site.data.languages.entries %}<div><i style="background:{{ barcol[forloop.index0] }}"></i><span class="n">{{ lang.name }}</span><span class="p">{{ lang.pct }}%</span></div>{% endfor %}</div>
+  <p class="langcap">Percentages of the {{ site.data.languages.total_bytes_label }} bytes GitHub attributes to a language in <code>starling-client/starling</code>, read from its languages endpoint on {{ site.data.languages.read_on }}.</p>
 </section>
 <section class="ch rv" id="docs">
   <div class="chnum">03</div>
