@@ -18,11 +18,9 @@
 # You can create any custom variable you would like, and they will be accessible
 # in the templates via {{ site.myvariable }}.
 
-title: Your awesome title
-description: >- # this means to ignore newlines until "baseurl:"
-  Write an awesome description for your new site here. You can edit this
-  line in _config.yml. It will appear in your document head meta (for
-  Google search results) and in your feed.xml site description.
+title: Starling
+description: "Minecraft: Java Edition 26.3, running natively on the phone. Rust and Vulkan, no Java runtime, no translation layer."
+summary: "Minecraft: Java Edition 26.3, running natively on the phone."
 baseurl: "" # the subpath of your site, e.g. /blog
 url: "https://starling.vasys.ru" # the base hostname & protocol for your site, e.g. http://example.com
 
