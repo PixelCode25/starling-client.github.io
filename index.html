@@ -1,2 +1,79 @@
-<h1>starling-client website</h1>
-<p>work in progress</p>
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<script>document.documentElement.classList.add("js")</script>
+<title>Starling</title>
+<meta name="description" content="Minecraft: Java Edition 26.3, running natively on the phone. Rust and Vulkan, no Java runtime, no translation layer.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Starling">
+<meta property="og:title" content="Starling">
+<meta property="og:description" content="Minecraft: Java Edition 26.3, running natively on the phone. Rust and Vulkan, no Java runtime, no translation layer.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Starling">
+<meta name="twitter:description" content="Minecraft: Java Edition 26.3, running natively on the phone.">
+<meta name="theme-color" content="#07080A">
+<link rel="stylesheet" href="site.css">
+</head><body>
+<canvas id="bg" aria-hidden="true"></canvas>
+<div class="grain"></div>
+<div class="wrap">
+<header class="hero" id="top">
+  <div class="f1"></div><div class="f2"></div>
+  <div class="hin">
+    <span class="mono claim">minecraft rebuilt in rust on android</span>
+    <div class="htop">
+      <nav class="hnav"><a href="#docs">mods</a><a href="#discord">discord</a></nav>
+      <div class="drift" data-drift><h1 class="hmark">starling</h1></div>
+    </div>
+    <div class="hrule"></div>
+    <div class="hrow">
+      <p class="lede">Minecraft: Java Edition 26.3, running natively on the phone. Rust and Vulkan, with no Java runtime and no translation layer in the way.</p>
+      <div class="hmeta mono">android 8.0 and up &middot; about 2 gb free<br>208,544 downloads &middot; 4 abis<br>v0.9.3 &middot; 17 dec 2026</div>
+    </div>
+    <div class="hacts"><a class="btn pri" href="#download"><span class="btxt">download<span class="bsub"> 0.9.3 &middot; 95 mb</span></span></a><a class="btn gho" href="#discord">discord</a></div>
+
+  </div>
+</header><div class="doc">
+<aside class="rail">
+  <div class="rTop"><span class="rMark">starling</span><span class="rVer">v0.9.3</span></div>
+  <div class="rProg"><i></i></div>
+  <nav class="rNav" aria-label="chapters"><a href="#download"><span class="n">01</span><span class="t">download</span></a><a href="#code"><span class="n">02</span><span class="t">code</span></a><a href="#docs"><span class="n">03</span><span class="t">docs</span></a><a href="#discord"><span class="n">04</span><span class="t">discord</span></a></nav>
+  <div class="rFoot">polyform shield<br>unofficial build</div>
+</aside><main>
+<section class="ch rv" id="download">
+  <div class="chnum">01</div>
+  <span class="mono">download &middot; four abis, one release</span>
+  <h2 class="maskh"><span>pick your phone.</span></h2>
+  <div class="rows"><a class="row rv" data-d="0" href="https://github.com/starling-client/starling/releases/download/v0.9.3/starling-0.9.3-arm64-v8a.apk"><span class="abi">arm64-v8a</span><span class="cls">64-bit, most phones since 2016</span><span class="sz">95 mb</span><span class="arw">&darr;</span></a><a class="row rv" data-d="1" href="https://github.com/starling-client/starling/releases/download/v0.9.3/starling-0.9.3-armeabi-v7a.apk"><span class="abi">armeabi-v7a</span><span class="cls">32-bit phones</span><span class="sz">56 mb</span><span class="arw">&darr;</span></a><a class="row rv" data-d="2" href="https://github.com/starling-client/starling/releases/download/v0.9.3/starling-0.9.3-x86_64.apk"><span class="abi">x86_64</span><span class="cls">64-bit emulators</span><span class="sz">67 mb</span><span class="arw">&darr;</span></a><a class="row rv" data-d="3" href="https://github.com/starling-client/starling/releases/download/v0.9.3/starling-0.9.3-x86.apk"><span class="abi">x86</span><span class="cls">32-bit emulators</span><span class="sz">72 mb</span><span class="arw">&darr;</span></a></div>
+  <div class="strip"><div class="rv" data-d="0"><div class="v" data-count="208544" data-sep="," data-suffix="">208,544</div><div class="l">downloads, across the last 8 releases</div></div><div class="rv" data-d="1"><div class="v" data-count="4" data-sep="" data-suffix="">4</div><div class="l">ABIs, arm64 to x86</div></div><div class="rv" data-d="2"><div class="v" data-count="79" data-sep="" data-suffix=" s">79 s</div><div class="l">first start on a POCO F6 Pro</div></div><div class="rv" data-d="3"><div class="v" data-count="281" data-sep="" data-suffix="">281</div><div class="l">differential harnesses, passing on Linux</div></div></div>
+</section>
+<section class="ch rv" id="code">
+  <div class="chnum">02</div>
+  <span class="mono">the client repository</span>
+  <h2 class="maskh"><span>what it is written in.</span></h2>
+  <p class="lede">GitHub counts the code in the client repository by language. This is that count, not a claim about it.</p>
+  <div class="langbar rv"><span style="flex:97530070 1 0;background:linear-gradient(90deg,#FBF6EC,#D9CCFF)"></span><span style="flex:13065270 1 0;background:#8FA2FF"></span><span style="flex:4049750 1 0;background:#5A46E0"></span><span style="flex:311358 1 0;background:#3A2F7A"></span><span style="flex:419391 1 0;background:#2C2C36"></span></div>
+  <div class="legend rv" data-d="1"><div><i style="background:linear-gradient(90deg,#FBF6EC,#D9CCFF)"></i><span class="n">Rust</span><span class="p">84.5%</span></div><div><i style="background:#8FA2FF"></i><span class="n">Python</span><span class="p">11.3%</span></div><div><i style="background:#5A46E0"></i><span class="n">Java</span><span class="p">3.5%</span></div><div><i style="background:#3A2F7A"></i><span class="n">WGSL</span><span class="p">0.3%</span></div><div><i style="background:#2C2C36"></i><span class="n">11 other languages</span><span class="p">0.4%</span></div></div>
+  <p class="langcap">Percentages of the 115,314,839 bytes GitHub attributes to a language in <code>starling-client/starling</code>, read from its languages endpoint on 23 December 2026.</p>
+</section>
+<section class="ch rv" id="docs">
+  <div class="chnum">03</div>
+  <span class="mono">docs</span>
+  <h2 class="maskh"><span>the guides.</span></h2>
+  <p class="lede">Five pages covering the parts that are not obvious on a phone.</p>
+  <div class="dlist rv"><details><summary>install on the phone</summary><p>Android 8 or newer, about 2 GB free. On the first start Starling downloads the game's files and prepares them on the phone, once.</p></details><details><summary>mods</summary><p>Content mods and compiled Rust mods from the upstream mod registry.</p></details><details><summary>the mod API</summary><p>Content mods, and native mods with a library built for your exact Starling.</p></details><details><summary>architectures</summary><p>arm64-v8a, armeabi-v7a, x86_64 and x86; 32-bit x86 imports prepared resources.</p></details><details><summary>diagnostics</summary><p>A stats overlay for FPS, memory and temperature.</p></details></div>
+  <div class="modline">
+    <span class="mono">mods</span>
+    <p>Starling runs content mods and compiled Rust mods from the upstream mod registry. The index lives at <a href="mods/">/mods</a>.</p>
+  </div>
+</section>
+<section class="ch comm rv" id="discord">
+  <div class="chnum">04</div>
+  <span class="mono">discord</span>
+  <h2 class="maskh"><span>ask in the discord.</span></h2>
+  <p class="lede">Bugs, phone models that break, mods that will not load. The people who build it are in there.</p>
+  <div class="acts rv"><a class="btn pri" href="https://discord.gg/7xcp8Y5nkv">join the discord</a></div>
+  <p class="lic">Free, open source and unofficial. PolyForm Shield licence with the Starling Additional Terms. Minecraft is a trademark of Mojang Synergies AB; Minecraft code and assets belong to Mojang and Microsoft.</p>
+</section></main></div></div>
+<script src="site.js" defer></script>
+</body></html>
