@@ -116,6 +116,7 @@ color:var(--dim);margin-top:9px;line-height:1.7;max-width:22ch}
 font-size:9px;line-height:2;letter-spacing:.02em;color:rgba(243,239,228,.32);max-width:82ch;text-transform:none}
 @media (prefers-reduced-motion:reduce){
   .drift{transform:none!important}
+  .bgridge{animation:none}
   html{scroll-behavior:auto}
 }
 
@@ -554,7 +555,7 @@ main{padding-left:0}
   color:rgba(243,239,228,.44);
 }
 
-:where(a,button):focus-visible{
+:where(a,button,summary):focus-visible{
   outline:2px solid var(--vio);
   outline-offset:3px;
 }
