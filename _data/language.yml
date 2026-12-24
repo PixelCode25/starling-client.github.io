@@ -1,0 +1,20 @@
+total_byte: 115314839
+total_byte_label: "115,314,839"
+last_read: "23 December 2026"
+
+entry:
+  - name: "Rust"
+    byte: 97530070
+    pct: "84.6"
+  - name: "Python"
+    byte: 13065270
+    pct: "11.3"
+  - name: "Java"
+    byte: 4049750
+    pct: "3.5"
+  - name: "WGSL"
+    byte: 311358
+    pct: "0.3"
+  - name: "11 other languages"
+    byte: 358391
+    pct: "0.3"
