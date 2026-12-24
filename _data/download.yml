@@ -1,9 +1,9 @@
 version: "0.9.3"
 date: "17 dec 2026"
-total_downloads: 216006
-total_downloads_label: "216,006"
-releases: 8
-abis: 4
+total: 216006
+total_label: "216,006"
+release: 8
+abi: 4
 
 arm64-v8a:
   url: "https://github.com/starling-client/starling/releases/download/v0.9.3/starling-0.9.3-arm64-v8a.apk"
