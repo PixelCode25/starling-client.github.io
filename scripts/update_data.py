@@ -63,10 +63,10 @@ def download_data():
     return {
         "version": version,
         "date": release_date(latest["published_at"] or latest["created_at"]),
-        "total_downloads": total,
-        "total_downloads_label": thousands(total),
-        "releases": len(recent),
-        "abis": len(files),
+        "total": total,
+        "total_label": thousands(total),
+        "release": len(recent),
+        "abi": len(files),
         "files": files,
     }
 
@@ -104,10 +104,10 @@ def main():
     download = download_data()
     lines = ["version: " + quote(download["version"]),
              "date: " + quote(download["date"]),
-             "total_downloads: %d" % download["total_downloads"],
-             "total_downloads_label: " + quote(download["total_downloads_label"]),
-             "releases: %d" % download["releases"],
-             "abis: %d" % download["abis"]]
+             "total: %d" % download["total"],
+             "total_label: " + quote(download["total_label"]),
+             "release: %d" % download["release"],
+             "abi: %d" % download["abi"]]
     for abi in ABIS:
         entry = download["files"][abi]
         lines += ["", abi + ":", "  url: " + quote(entry["url"]), "  size: " + quote(entry["size"])]
