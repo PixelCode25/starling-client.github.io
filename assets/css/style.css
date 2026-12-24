@@ -116,7 +116,7 @@ color:var(--dim);margin-top:9px;line-height:1.7;max-width:22ch}
 font-size:9px;line-height:2;letter-spacing:.02em;color:rgba(243,239,228,.32);max-width:82ch;text-transform:none}
 @media (prefers-reduced-motion:reduce){
   .drift{transform:none!important}
-  .bgridge{animation:none}
+  .bgridge{animation:none!important}
   html{scroll-behavior:auto}
 }
 
