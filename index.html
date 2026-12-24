@@ -49,9 +49,9 @@ layout: default
   <span class="mono">the client repository</span>
   <h2 class="maskh"><span>what it is written in.</span></h2>
   <p class="lede">GitHub counts the code in the client repository by language. This is that count, not a claim about it.</p>
-  {% assign barcol = "linear-gradient(90deg,#FBF6EC,#D9CCFF)|#8FA2FF|#5A46E0|#3A2F7A|#2C2C36" | split: "|" %}<div class="langbar rv">{% for lang in site.data.languages.entries %}<span style="flex:{{ lang.bytes }} 1 0;background:{{ barcol[forloop.index0] }}"></span>{% endfor %}</div>
-  <div class="legend rv" data-d="1">{% for lang in site.data.languages.entries %}<div><i style="background:{{ barcol[forloop.index0] }}"></i><span class="n">{{ lang.name }}</span><span class="p">{{ lang.pct }}%</span></div>{% endfor %}</div>
-  <p class="langcap">Percentages of the {{ site.data.languages.total_bytes_label }} bytes GitHub attributes to a language in <code>starling-client/starling</code>, read from its languages endpoint on {{ site.data.languages.read_on }}.</p>
+  {% assign barcol = "linear-gradient(90deg,#FBF6EC,#D9CCFF)|#8FA2FF|#5A46E0|#3A2F7A|#2C2C36" | split: "|" %}<div class="langbar rv">{% for lang in site.data.language.entry %}<span style="flex:{{ lang.byte }} 1 0;background:{{ barcol[forloop.index0] }}"></span>{% endfor %}</div>
+  <div class="legend rv" data-d="1">{% for lang in site.data.language.entry %}<div><i style="background:{{ barcol[forloop.index0] }}"></i><span class="n">{{ lang.name }}</span><span class="p">{{ lang.pct }}%</span></div>{% endfor %}</div>
+  <p class="langcap">Percentages of the {{ site.data.language.total_byte_label }} bytes GitHub attributes to a language in <code>starling-client/starling</code>, read from its languages endpoint on {{ site.data.language.last_read }}.</p>
 </section>
 <section class="ch rv" id="docs">
   <div class="chnum">03</div>

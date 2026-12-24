@@ -76,15 +76,15 @@ def language_data():
     total = sum(counts.values())
     ordered = sorted(counts.items(), key=lambda item: item[1], reverse=True)
     head, tail = ordered[:NAMED_LANGUAGES], ordered[NAMED_LANGUAGES:]
-    entries = [{"name": name, "bytes": size, "pct": "%.1f" % (size * 100.0 / total)}
+    entries = [{"name": name, "byte": size, "pct": "%.1f" % (size * 100.0 / total)}
                for name, size in head]
     if tail:
         other = sum(size for _, size in tail)
-        entries.append({"name": "%d other languages" % len(tail), "bytes": other,
+        entries.append({"name": "%d other languages" % len(tail), "byte": other,
                         "pct": "%.1f" % (other * 100.0 / total)})
-    read_on = datetime.now(timezone.utc).strftime("%-d %B %Y")
-    return {"total_bytes": total, "total_bytes_label": thousands(total),
-            "read_on": read_on, "entries": entries}
+    last_read = datetime.now(timezone.utc).strftime("%-d %B %Y")
+    return {"total_byte": total, "total_byte_label": thousands(total),
+            "last_read": last_read, "entries": entries}
 
 
 def quote(value):
@@ -114,15 +114,15 @@ def main():
     write("download.yml", lines)
 
     languages = language_data()
-    lines = ["total_bytes: %d" % languages["total_bytes"],
-             "total_bytes_label: " + quote(languages["total_bytes_label"]),
-             "read_on: " + quote(languages["read_on"]),
-             "entries:"]
+    lines = ["total_byte: %d" % languages["total_byte"],
+             "total_byte_label: " + quote(languages["total_byte_label"]),
+             "last_read: " + quote(languages["last_read"]),
+             "entry:"]
     for entry in languages["entries"]:
         lines += ["  - name: " + quote(entry["name"]),
-                  "    bytes: %d" % entry["bytes"],
+                  "    byte: %d" % entry["byte"],
                   "    pct: " + quote(entry["pct"])]
-    write("languages.yml", lines)
+    write("language.yml", lines)
 
 
 if __name__ == "__main__":
